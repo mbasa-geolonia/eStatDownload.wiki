@@ -51,3 +51,9 @@ create view estat_poly.oaza_estat_v5 as select row_number() over() as gid,a.*,b.
 
 create view estat_poly.oaza_estat_v6 as select row_number() over() as gid,a.*,b.shape from estat.t001086 a,estat_poly.oaza_polygon b where a.key_code = left(b.key_code,9);
 ```
+
+* Change projection to the more standard `EPSG:4326`
+
+```sql
+update estat_poly.oaza_polygon set shape = st_transform(shape,4326);
+```
